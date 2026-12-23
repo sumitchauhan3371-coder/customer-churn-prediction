@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 405" width="1120" height="405" role="img" aria-labelledby="title">
+<title id="title">Observed churn capture for the ranked test set and a random contact policy</title>
+<rect width="1120" height="405" rx="19" fill="#151833"/>
+<g font-family="Arial, sans-serif" fill="#ffffff">
+<text x="40" y="47" font-size="24" font-weight="bold">Churn capture by contact limit</text>
+<text x="40" y="76" font-size="16" fill="#c7cbe3">Share of all churners reached, ranked by predicted risk</text>
+
+<path stroke="#393f61" stroke-dasharray="4 4" d="M103 308h654"/><text x="90" y="313" text-anchor="end" font-size="14" fill="#c5cae0">0%</text>
+<path stroke="#393f61" stroke-dasharray="4 4" d="M103 258h654"/><text x="90" y="263" text-anchor="end" font-size="14" fill="#c5cae0">25%</text>
+<path stroke="#393f61" stroke-dasharray="4 4" d="M103 208h654"/><text x="90" y="213" text-anchor="end" font-size="14" fill="#c5cae0">50%</text>
+<path stroke="#393f61" stroke-dasharray="4 4" d="M103 158h654"/><text x="90" y="163" text-anchor="end" font-size="14" fill="#c5cae0">75%</text>
+<path stroke="#393f61" stroke-dasharray="4 4" d="M103 108h654"/><text x="90" y="113" text-anchor="end" font-size="14" fill="#c5cae0">100%</text>
+<text x="103.00" y="334" text-anchor="middle" font-size="14" fill="#c5cae0">0</text>
+<text x="206.97" y="334" text-anchor="middle" font-size="14" fill="#c5cae0">100</text>
+<text x="310.95" y="334" text-anchor="middle" font-size="14" fill="#c5cae0">200</text>
+<text x="414.92" y="334" text-anchor="middle" font-size="14" fill="#c5cae0">300</text>
+<text x="518.90" y="334" text-anchor="middle" font-size="14" fill="#c5cae0">400</text>
+<text x="622.87" y="334" text-anchor="middle" font-size="14" fill="#c5cae0">500</text>
+<text x="757.00" y="334" text-anchor="middle" font-size="14" fill="#c5cae0">629</text>
+<path d="M103 308H104.04V305.98H105.08V303.96H106.12V301.94H107.16V299.92H108.20V297.90H109.24V295.88H110.28V293.86H111.32V291.84H112.36V289.82H113.40V287.80H114.44V285.78H115.48V283.76H116.52V281.74H117.56V279.72H118.60V277.70H119.64V275.68H120.68V273.66H121.72V271.64H122.76V269.62H123.79V267.60H124.83V265.58H125.87V263.56H126.91V261.54H127.95V259.52H128.99V257.49H130.03V255.47H131.07V253.45H132.11V251.43H133.15V249.41H134.19V247.39H135.23V245.37H136.27V243.35H137.31V241.33H138.35V239.31H140.43V237.29H141.47V235.27H142.51V233.25H143.55V231.23H144.59V229.21H145.63V227.19H146.67V225.17H147.71V223.15H148.75V221.13H149.79V219.11H150.83V217.09H151.87V215.07H152.91V213.05H153.95V211.03H154.99V209.01H157.07V206.99H159.15V204.97H160.19V202.95H161.23V200.93H162.27V198.91H163.31V196.89H168.50V194.87H171.62V192.85H172.66V190.83H173.70V188.81H176.82V186.79H177.86V184.77H180.98V182.75H182.02V180.73H183.06V178.71H184.10V176.69H189.30V174.67H191.38V172.65H193.46V170.63H194.50V168.61H195.54V166.59H198.66V164.57H199.70V162.55H201.78V160.53H211.13V158.51H212.17V156.48H221.53V154.46H222.57V152.44H223.61V150.42H226.73V148.40H230.89V146.38H232.97V144.36H234.01V142.34H235.05V140.32H236.09V138.30H241.29V136.28H242.33V134.26H243.37V132.24H249.60V130.22H250.64V128.20H254.80V126.18H261.04V124.16H267.28V122.14H284.96V120.12H287.03V118.10H294.31V116.08H310.95V114.06H355.66V112.04H378.53V110.02H391.01V108.00H757V308Z" fill="#302e5d"/>
+<path d="M103 308L757 108" stroke="#bec5e2" stroke-width="2" stroke-dasharray="7 6" fill="none"/>
+<path d="M103 308H104.04V305.98H105.08V303.96H106.12V301.94H107.16V299.92H108.20V297.90H109.24V295.88H110.28V293.86H111.32V291.84H112.36V289.82H113.40V287.80H114.44V285.78H115.48V283.76H116.52V281.74H117.56V279.72H118.60V277.70H119.64V275.68H120.68V273.66H121.72V271.64H122.76V269.62H123.79V267.60H124.83V265.58H125.87V263.56H126.91V261.54H127.95V259.52H128.99V257.49H130.03V255.47H131.07V253.45H132.11V251.43H133.15V249.41H134.19V247.39H135.23V245.37H136.27V243.35H137.31V241.33H138.35V239.31H140.43V237.29H141.47V235.27H142.51V233.25H143.55V231.23H144.59V229.21H145.63V227.19H146.67V225.17H147.71V223.15H148.75V221.13H149.79V219.11H150.83V217.09H151.87V215.07H152.91V213.05H153.95V211.03H154.99V209.01H157.07V206.99H159.15V204.97H160.19V202.95H161.23V200.93H162.27V198.91H163.31V196.89H168.50V194.87H171.62V192.85H172.66V190.83H173.70V188.81H176.82V186.79H177.86V184.77H180.98V182.75H182.02V180.73H183.06V178.71H184.10V176.69H189.30V174.67H191.38V172.65H193.46V170.63H194.50V168.61H195.54V166.59H198.66V164.57H199.70V162.55H201.78V160.53H211.13V158.51H212.17V156.48H221.53V154.46H222.57V152.44H223.61V150.42H226.73V148.40H230.89V146.38H232.97V144.36H234.01V142.34H235.05V140.32H236.09V138.30H241.29V136.28H242.33V134.26H243.37V132.24H249.60V130.22H250.64V128.20H254.80V126.18H261.04V124.16H267.28V122.14H284.96V120.12H287.03V118.10H294.31V116.08H310.95V114.06H355.66V112.04H378.53V110.02H391.01V108.00H757" stroke-linejoin="round" stroke="#ada5ff" stroke-width="3.3" fill="none"/>
+<path d="M206.97 308V160.53" stroke="#69e0c3" stroke-dasharray="4 3" stroke-width="2"/>
+<circle cx="206.97" cy="160.53" r="6" stroke="#151833" stroke-width="2" fill="#69e0c3"/>
+<text x="430" y="374" text-anchor="middle" fill="#c5cae0" font-size="16">Number of customers contacted</text>
+<path d="M810 40V365" stroke="#383e5c"/>
+<text x="843" y="66" font-weight="bold" font-size="15" fill="#c7cbe3" letter-spacing="1.4">TOP 100 ACCOUNTS</text>
+<text x="843" y="131" font-size="49" fill="#77e1c9" font-weight="bold">73 of 99</text>
+<text x="843" y="161" font-size="17">churners found</text>
+<text x="843" y="222" font-size="34" font-weight="bold">4.64×</text>
+<text x="843" y="250" font-size="17">lift over random selection</text>
+<path d="M843 304h34" stroke="#ada5ff" stroke-width="4"/>
+<path d="M843 338h34" stroke="#bec5e2" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="892" y="310" font-size="16" fill="#e8eafa">Model ranking</text>
+<text x="892" y="344" font-size="16" fill="#e8eafa">Random selection</text>
+</g></svg>

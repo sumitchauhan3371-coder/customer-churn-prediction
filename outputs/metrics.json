@@ -1,0 +1,52 @@
+{
+  "audit": {
+    "rows": 3150,
+    "positives": 495,
+    "duplicates": 300,
+    "missing": 0,
+    "charge_10": 7,
+    "count_conflicts": 120,
+    "profiles": 2785
+  },
+  "seed": 3371,
+  "train": 2521,
+  "test": 629,
+  "positives": 99,
+  "train_positives": 396,
+  "test_profiles": 557,
+  "validation": {
+    "Logistic regression": {
+      "roc_auc": 0.926179,
+      "average_precision": 0.748107,
+      "brier": 0.071857
+    },
+    "Boosted trees": {
+      "roc_auc": 0.962662,
+      "average_precision": 0.86104,
+      "brier": 0.050926
+    }
+  },
+  "test_metrics": {
+    "Constant baseline": {
+      "roc_auc": 0.5,
+      "average_precision": 0.157393,
+      "brier": 0.13262
+    },
+    "Logistic regression": {
+      "roc_auc": 0.913865,
+      "average_precision": 0.738997,
+      "brier": 0.072966
+    },
+    "Calibrated trees": {
+      "roc_auc": 0.961854,
+      "average_precision": 0.852075,
+      "brier": 0.054921
+    }
+  },
+  "auc_interval": [
+    0.9421,
+    0.9789
+  ],
+  "top_100_captured": 73,
+  "top_100_lift": 4.638
+}
