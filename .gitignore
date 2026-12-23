@@ -7,3 +7,7 @@ __pycache__/
 local_scores.csv
 private/
 .env
+
+# Local Power BI caches and Tableau recovery files
+.pbi/
+*.twbr

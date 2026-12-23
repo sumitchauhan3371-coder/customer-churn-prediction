@@ -4,7 +4,7 @@ A telecom retention team can call 100 customers. If it starts with the highest p
 
 **73 of 99 churners** were in the first 100 accounts on a 629-record test set. A random list of the same size would contain 15.7 churners on average. This measures ranking quality. The study did not test whether calls prevented churn.
 
-[Open the private dashboard](https://switchboard-churn-sc3371.rationalcress128.chatgpt.site) · [Data dictionary](data/README.md) · [SQL analysis](sql/analysis.sql) · [Model results](outputs/metrics.json)
+[Open the private dashboard](https://switchboard-churn-sc3371.rationalcress128.chatgpt.site) · [Power BI and Tableau](bi/README.md) · [Data dictionary](data/README.md) · [SQL analysis](sql/analysis.sql) · [Model results](outputs/metrics.json)
 
 ![Cumulative capture curve showing 73 of 99 churners in the top 100 accounts, with 4.64 times the expected yield of random selection.](docs/capture.svg)
 
@@ -20,6 +20,13 @@ The hosted dashboard requires its owner's ChatGPT account. Anyone with a copy of
 6. In **Model report**, inspect the baseline comparison and the observed churn rate in each risk band.
 
 The dashboard embeds the trained model and test sample, so it works without a Python install, an API key, a local server or a database service. To change the included data or model, rebuild the dashboard.
+
+## Power BI and Tableau
+
+The [desktop reports](bi/README.md) use the same 629 historical predictions. Both include their data and a contact limit control. Extract the full repository before opening either file.
+
+- **Power BI Desktop** — Open [Switchboard.pbip](bi/PowerBI/Switchboard.pbip), then select **Home → Refresh**. Explore Outreach planner and Customer review.
+- **Tableau Desktop or Reader** — Open [Switchboard.twbx](bi/Tableau/Switchboard.twbx). Compare the shortlist with the full cohort on Model check.
 
 ## What the model predicts
 
@@ -51,7 +58,7 @@ The next 50 calls after the first 50 would reach 24 additional churners in this 
 
 ### Limits
 
-The files have no stable account identifiers, dated cohorts or recorded outreach treatments. The 41 contract accounts in the test set include no churn events, so this split cannot establish how well the model identifies contract churners. The high band averages 81.9% predicted risk against 76.9% observed. Check calibration on later data, assess segment performance and test retention offers using a randomised comparison before operational use. A high score alone does not justify an adverse decision.
+The files have no stable account identifiers, dated cohorts or recorded outreach treatments. Only 2 of the 46 contract customers in the test set churned. That is too few events to assess contract churn reliably. The high band averages 81.9% predicted risk against 76.9% observed. Check calibration on later data, assess segment performance and test retention offers using a randomised comparison before operational use. A high score alone does not justify an adverse decision.
 
 ## Optional developer tools
 
@@ -64,7 +71,7 @@ python score.py data/example.csv local_scores.csv
 
 The scorer expects the same nine integer columns in the same order as [the template](data/example.csv). It rejects unsupported ranges, missing values and existing output paths. Each result identifies the source line, counting the header as line 1. Keep private files outside the repository. If the output already exists, choose a new filename.
 
-**SQL.** Open [outputs/churn.sqlite](outputs/churn.sqlite) with a SQLite viewer and run the statements in [sql/analysis.sql](sql/analysis.sql) one at a time. Query 2 should return zero rows. Query 3 reproduces the top-100 result. [Optional Power BI exercise](docs/power-bi.md) uses the same holdout CSV.
+**SQL.** Open [outputs/churn.sqlite](outputs/churn.sqlite) with a SQLite viewer and run the statements in [sql/analysis.sql](sql/analysis.sql) one at a time. Query 2 should return zero rows. Query 3 reproduces the top-100 result. [Power BI measures](docs/power-bi.md) use the same holdout scores.
 
 **Rebuild the model on Windows** with Python 3.12 and the pinned training dependencies.
 

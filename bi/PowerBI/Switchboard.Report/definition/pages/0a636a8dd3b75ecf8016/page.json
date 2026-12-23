@@ -1,0 +1,96 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "0a636a8dd3b75ecf8016",
+  "displayName": "Outreach planner",
+  "width": 1280,
+  "height": 800,
+  "displayOption": "FitToPage",
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F4F6FB'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "0efa5bcd31f853199e82",
+      "target": "9fab1c95249054efa98f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "0efa5bcd31f853199e82",
+      "target": "c69a647dcdde5005b7f4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "0efa5bcd31f853199e82",
+      "target": "b01658b5c8d355c89992",
+      "type": "NoFilter"
+    },
+    {
+      "source": "0efa5bcd31f853199e82",
+      "target": "3131ff13eefd5f3c9002",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b01658b5c8d355c89992",
+      "target": "9fab1c95249054efa98f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b01658b5c8d355c89992",
+      "target": "c69a647dcdde5005b7f4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b01658b5c8d355c89992",
+      "target": "0efa5bcd31f853199e82",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b01658b5c8d355c89992",
+      "target": "3131ff13eefd5f3c9002",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3131ff13eefd5f3c9002",
+      "target": "9fab1c95249054efa98f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3131ff13eefd5f3c9002",
+      "target": "c69a647dcdde5005b7f4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3131ff13eefd5f3c9002",
+      "target": "0efa5bcd31f853199e82",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3131ff13eefd5f3c9002",
+      "target": "b01658b5c8d355c89992",
+      "type": "NoFilter"
+    }
+  ]
+}

@@ -1,26 +1,31 @@
-# Optional Power BI exercise
+# Power BI report guide
 
-Import `outputs/holdout.csv` using **Get data → Text/CSV** in Power BI Desktop. Name the table `holdout`. Set `probability` to Decimal Number and `churn` to Whole Number. Keep the IDs as text. Each row is one held-out observation.
+Open the extracted [Switchboard project](../bi/PowerBI/Switchboard.pbip) in Power BI Desktop. Keep both sibling folders. Choose **Home → Refresh** and allow the embedded Power Query tables to load. No connection credentials or local file edits are required. If the project extension does not open directly, select `Switchboard.Report/definition.pbir` in Desktop. [Microsoft project guide](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview).
 
-Create the following measures separately.
+## Report pages
+
+- **Outreach planner** compares ranking against random selection, with a contact-limit selector, shortlist results and a breakdown by complaint and plan.
+- **Customer review** filters customers by plan, band and complaint. Clear each slicer to return to all 629 records. For Contract, the four cards should show 46 customers, 2 churners, mean risk and an observed rate of 4.3%.
+
+## How the calculations work
+
+The [semantic model](../bi/PowerBI/Switchboard.SemanticModel/model.bim) contains 15 DAX measures and the import data. The Scores table has one row per held-out customer. The disconnected Capacity table supplies a contact budget. For example, these measures count people who actually churned within a single global shortlist.
 
 ```dax
-Customers = COUNTROWS(holdout)
+Contact limit = SELECTEDVALUE(Capacity[Contacts], 100)
 
-Churners = SUM(holdout[churn])
+Churners = SUM(Scores[Churn])
 
-Observed churn = DIVIDE([Churners], [Customers])
+Found =
+VAR k = [Contact limit]
+RETURN COALESCE(
+    CALCULATE([Churners], KEEPFILTERS(Scores[Priority] <= k)),
+    0
+)
 
-Mean risk = AVERAGE(holdout[probability])
-
-Top 100 churners =
-VAR Shortlist =
-    TOPN(100, holdout, holdout[probability], DESC, holdout[customer_id], ASC)
-RETURN SUMX(Shortlist, holdout[churn])
-
-Top 100 recall = DIVIDE([Top 100 churners], [Churners])
+Recall = DIVIDE([Found], [Churners])
 ```
 
-Format the two rates and recall as percentages. Use cards for Customers, Churners and Top 100 recall. For a clustered column chart, put risk_band on the horizontal axis and Mean risk and Observed churn on the vertical axis. Add a slicer for plan_code, where 1 means pay as you go and 2 means contract.
+The predicate preserves the plan and complaint context of a row while applying the original global rank. A segment with zero churners has undefined recall and displays a blank.
 
-With no filters the cards should show 629, 99 and 73.7%. The top-100 calculation is recomputed within the filtered population. The contract-only filter has no observed churners, so recall is undefined. Save your report with a new filename. This optional exercise is separate from the working HTML dashboard.
+Refresh reads the embedded snapshot. Use the [BI build instructions](../bi/README.md) to replace it after training. The desktop model uses the [TMSL project format](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-dataset) and the [report uses PBIR](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report).

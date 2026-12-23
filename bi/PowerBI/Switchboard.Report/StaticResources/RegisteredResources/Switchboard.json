@@ -1,0 +1,19 @@
+{
+  "name": "Switchboard",
+  "dataColors": [
+    "#5847DD",
+    "#088571",
+    "#EF765D",
+    "#5285D7",
+    "#D59926",
+    "#9172CC",
+    "#009DB7",
+    "#637198"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#17213C",
+  "tableAccent": "#5847DD",
+  "good": "#088571",
+  "neutral": "#DC961A",
+  "bad": "#CE4F49"
+}
