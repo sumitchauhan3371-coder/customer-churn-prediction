@@ -1,4 +1,4 @@
-"""Rebuild the data audit, model, offline dashboard and SQL database."""
+"""Rebuild the data audit, model, dashboard inputs and SQL database."""
 from pathlib import Path
 import hashlib
 import json
@@ -16,7 +16,6 @@ from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
 
 from score import probability, risk_band
-from build import build
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "outputs"
@@ -156,7 +155,6 @@ def run():
     with sqlite3.connect(OUT / "churn.sqlite") as dest:
         db.backup(dest)
     db.close()
-    build()
 
 
 if __name__ == "__main__":

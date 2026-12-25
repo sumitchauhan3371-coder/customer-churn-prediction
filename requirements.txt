@@ -1,6 +1,3 @@
-# For rebuilding only. The dashboard and scorer run without these.
-numpy==2.3.5
+streamlit==1.52.2
 pandas==2.2.3
-scipy==1.17.0
-scikit-learn==1.8.0
-threadpoolctl==3.6.0
+numpy==2.3.5

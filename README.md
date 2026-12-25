@@ -4,22 +4,38 @@ A telecom retention team can call 100 customers. If it starts with the highest p
 
 **73 of 99 churners** were in the first 100 accounts on a 629-record test set. A random list of the same size would contain 15.7 churners on average. This measures ranking quality. The study did not test whether calls prevented churn.
 
-[Open the private dashboard](https://switchboard-churn-sc3371.rationalcress128.chatgpt.site) · [Power BI and Tableau](bi/README.md) · [Data dictionary](data/README.md) · [SQL analysis](sql/analysis.sql) · [Model results](outputs/metrics.json)
+[Power BI and Tableau](bi/README.md) · [Data dictionary](data/README.md) · [SQL analysis](sql/analysis.sql) · [Model results](outputs/metrics.json)
 
 ![Cumulative capture curve showing 73 of 99 churners in the top 100 accounts, with 4.64 times the expected yield of random selection.](docs/capture.svg)
 
-## Try it in one minute
+## Explore the data
 
-The hosted dashboard requires its owner's ChatGPT account. Anyone with a copy of this repository can run the same dashboard offline.
+- **Outreach planner** compares a ranked list with random calls. Change the limit to 50 to capture 49 recorded churners. Set cost per call, retention value and hypothetical success rate to inspect break-even. Net value equals churners reached × assumed success rate × value per retained customer minus contact cost.
+- **Customer review** filters by risk band, complaint and ID. Download the filtered rows or the complete shortlist.
+- **Risk simulator** starts with C2350. Set the complaint flag to zero and compare the score with the original. This shows model sensitivity.
+- **Batch scoring** checks the nine columns in the [sample](data/example.csv). Use anonymous data only. File contents reach the running Python server and are processed in memory.
+- **Model checks** compares the fitted model with two baselines and shows predicted versus observed churn in 20-point risk bands.
 
-1. Choose **Code → Download ZIP** on GitHub. In Windows, right-click the ZIP and choose **Extract All**.
-2. Double-click **index.html** inside the extracted folder. Choose Chrome, Edge, Firefox or Safari if prompted. The GitHub file viewer shows HTML source.
-3. In **Overview**, move **Contact limit** to 50. The top 50 include 49 recorded churners. At 100, the list includes 73. **Export shortlist** saves every selected row across all pages.
-4. In **Customers**, search for **C2350**. Open that row and choose **Try in simulator**. Change **Complaint** from Yes to No. The score drops from 99.9% to 75.0%, with all other inputs held fixed. This is a model sensitivity check.
-5. In **Risk simulator**, download **Example CSV**, load it using the file picker, then choose **Download scores**. The three examples should receive High, Medium and Low bands. The browser scores rows locally.
-6. In **Model report**, inspect the baseline comparison and the observed churn rate in each risk band.
+## Run the dashboard
 
-The dashboard embeds the trained model and test sample, so it works without a Python install, an API key, a local server or a database service. To change the included data or model, rebuild the dashboard.
+Use Python 3.12. Download the ZIP from **Code**, extract it and open a terminal in the directory containing `app.py`. On Windows, run these commands in PowerShell.
+
+```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python -m streamlit run app.py
+```
+
+For macOS or Linux, use `python3.12 -m venv .venv` and replace `.venv\Scripts\python` with `.venv/bin/python`. Once installed, the app reads the bundled snapshot locally. No account, API key or data download is needed to explore it. Stop the server with Ctrl+C.
+
+## Verify the results
+
+Run in the same environment. On Windows, substitute `.venv\Scripts\python` for `python` below.
+
+```bash
+python verify.py
+python -m unittest discover -s tests -v
+```
 
 ## Power BI and Tableau
 
@@ -35,7 +51,7 @@ The [UCI Iranian Churn dataset](https://doi.org/10.24432/C5JW3Z) records custome
 - **Preparation.** Python verifies the CSV, preserves repeated observations, and loads them into SQLite. [The SQL view](sql/features.sql) selects the inputs. Customer IDs are row references generated for this project.
 - **Leakage control.** The 3,150 observations contain 2,785 distinct input profiles. Identical profiles always travel together across the split and training folds. Training uses 2,521 rows, with 629 held out. A time-based split is unavailable because all records belong to one study period.
 - **Training.** A 150-tree gradient boosting classifier uses depth 3, a minimum of 10 records per leaf and a 0.06 learning rate. A logistic calibrator learns from out-of-fold scores across five grouped folds, with one prediction per training row. The final classifier fits all training rows. A constant model and a standardised logistic regression provide baselines.
-- **Scoring.** Each tree contributes to a calibrated log-odds score. The browser and command-line scorer use the same numeric tree representation. Every exported training and test probability is checked against scikit-learn during the build.
+- **Scoring.** Each tree contributes to a calibrated log-odds score. The Streamlit app and command-line scorer use the same numeric tree representation. Every exported training and test probability is checked against scikit-learn during the build.
 - **Prioritisation.** Rank by descending risk and then by row ID to break ties. Bands are Low below 20%, Medium from 20% to below 50%, and High from 50%. The contact limit is independent of these display bands.
 
 ## Results on unseen profiles
@@ -73,17 +89,17 @@ The scorer expects the same nine integer columns in the same order as [the templ
 
 **SQL.** Open [outputs/churn.sqlite](outputs/churn.sqlite) with a SQLite viewer and run the statements in [sql/analysis.sql](sql/analysis.sql) one at a time. Query 2 should return zero rows. Query 3 reproduces the top-100 result. [Power BI measures](docs/power-bi.md) use the same holdout scores.
 
-**Rebuild the model on Windows** with Python 3.12 and the pinned training dependencies.
+## Rebuild the model
 
-```bat
-py -3.12 -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt
-.venv\Scripts\python train.py
-.venv\Scripts\python verify.py
-.venv\Scripts\python docs/report.py
+Install the full training environment in the same virtual environment. Training checks all probabilities against scikit-learn before saving. Back up any manual report edits before regenerating them.
+
+```bash
+python -m pip install -r requirements-train.txt
+python train.py
+python bi/build.py
+python docs/report.py
+python verify.py
 ```
-
-On macOS or Linux, use `python3.12 -m venv .venv` and replace the interpreter in the next four commands with `.venv/bin/python`. To edit only the dashboard, change the files under [src](src) and run `python build.py`. With Node.js 18 or later, run `node tests/engine.test.js` to compare all 629 browser scores and check every valid contact limit. Both builds write the local HTML. The hosted copy is a separate deployment.
 
 ## Data credit
 

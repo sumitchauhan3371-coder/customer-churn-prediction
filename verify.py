@@ -1,7 +1,8 @@
 """Check the shipped project from any folder with Python 3.10+."""
 import csv
+import subprocess
+import sys
 import json
-import re
 import sqlite3
 import unittest
 from pathlib import Path
@@ -63,18 +64,12 @@ class Checks(unittest.TestCase):
         self.assertAlmostEqual(stats["brier"], brier, places=6)
 
     def test_sql_csv_dashboard_agree(self):
-        html = (ROOT / "index.html").read_text(encoding="utf-8")
-        data = json.loads(re.search(r'<script id="dataset" type="application/json">(.*?)</script>', html)[1])
-        self.assertEqual(data["metrics"], self.metrics)
-        self.assertEqual(data["model"], self.model)
         with (OUT / "holdout.csv").open(newline="") as f:
             csv_rows = list(csv.DictReader(f))
         self.assertEqual(len(self.rows), len(csv_rows))
-        self.assertEqual(len(self.rows), len(data["rows"]))
-        for r, record, displayed in zip(self.rows, csv_rows, data["rows"]):
+        for r, record in zip(self.rows, csv_rows):
             self.assertEqual({k: str(r[k]) for k in r.keys()}, record)
             values = [r[k] for k in self.model["fields"]]
-            self.assertEqual(displayed, [r["customer_id"], values, r["probability"], r["churn"]])
             self.assertAlmostEqual(probability(self.model, values), r["probability"], places=12)
             self.assertEqual(risk_band(r["probability"]), r["risk_band"])
 
@@ -95,4 +90,5 @@ class Checks(unittest.TestCase):
 
 
 if __name__ == "__main__":
+    subprocess.run([sys.executable, "bi/verify_bi.py"], cwd=ROOT, check=True)
     unittest.main(verbosity=2)

@@ -11,3 +11,5 @@ private/
 # Local Power BI caches and Tableau recovery files
 .pbi/
 *.twbr
+.streamlit/secrets.toml
+.pytest_cache/
