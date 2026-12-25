@@ -13,3 +13,4 @@ private/
 *.twbr
 .streamlit/secrets.toml
 .pytest_cache/
+/preview.png

@@ -14,10 +14,10 @@ jobs:
       PYTHONUTF8: "1"
       OPENBLAS_NUM_THREADS: "1"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -27,3 +27,13 @@ jobs:
         run: python verify.py
       - name: Exercise data controls and Streamlit pages
         run: python -m unittest discover -s tests -v
+      - name: Check Chrome rendering and CSV download
+        run: |
+          python -m pip install playwright==1.56.0
+          python tests/browser_check.py
+      - name: Retain dashboard preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: dashboard-preview
+          path: preview.png
+          retention-days: 7
