@@ -17,7 +17,7 @@ fields = model["fields"]
 
 
 def planner():
-    ui.title("Outreach planner", "How many customers who left would a risk-ranked call list have reached?")
+    ui.title("Outreach planner", "How many customers who later left appeared on the call list?")
     with st.sidebar:
         limit = st.slider("Contact limit", 1, len(accounts), 100, key="limit")
         st.subheader("Campaign assumptions")
@@ -50,7 +50,9 @@ def planner():
     shortlist = accounts.head(limit)[["priority", "customer_id", "probability", "risk_band", "complaint", "tenure_months"]]
     st.subheader(f"Top {limit} accounts")
     st.dataframe(shortlist, hide_index=True, width="stretch", height=245,
-                 column_config={"probability": st.column_config.ProgressColumn("Risk", min_value=0., max_value=1., format="%.3f")})
+                 column_config={"priority": "Rank", "customer_id": "Account", "risk_band": "Risk band",
+                                "complaint": "Complaint", "tenure_months": "Tenure (months)",
+                                "probability": st.column_config.ProgressColumn("Risk", min_value=0., max_value=1., format="%.3f")})
     ui.export(shortlist, "retention_shortlist", "Download shortlist")
 
 
@@ -81,6 +83,10 @@ def simulator():
     original = accounts[accounts.customer_id == cid].iloc[0]
     names = ["Failed calls", "Complaint (0 or 1)", "Tenure in months", "Charge band", "Call seconds",
              "Calls", "Text messages", "Distinct numbers", "Plan code"]
+    def reset():
+        for field in fields:
+            st.session_state[f"{cid}_{field}"] = int(original[field])
+    st.button("Reset to original values", on_click=reset)
     values = []
     cols = st.columns(3)
     for i, (name, field, bounds) in enumerate(zip(names, fields, model["bounds"])):

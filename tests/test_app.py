@@ -22,5 +22,7 @@ class Dashboard(TestCase):
             if page == "Risk simulator":
                 app.number_input(key="C2350_complaint").set_value(0).run()
                 self.assertNotEqual(app.metric[0].value,app.metric[1].value)
+                app.button[0].click().run()
+                self.assertEqual(app.metric[0].value,app.metric[1].value)
             if page == "Batch scoring":
                 self.assertEqual(len(app.dataframe[0].value), 3)

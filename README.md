@@ -1,5 +1,7 @@
 # Switchboard · Customer churn prediction
 
+**Python · Streamlit · SQLite**   |   [Run locally](#run-the-dashboard)   |   [Test results](https://github.com/sumitchauhan3371-coder/customer-churn-prediction/actions/workflows/test.yml)
+
 A telecom retention team can call 100 customers. If it starts with the highest predicted risks, how many of the customers who leave will it reach?
 
 **73 of 99 churners** were in the first 100 accounts on a 629-record test set. A random list of the same size would contain 15.7 churners on average. This measures ranking quality. The study did not test whether calls prevented churn.
