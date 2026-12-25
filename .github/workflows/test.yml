@@ -37,3 +37,21 @@ jobs:
           name: dashboard-preview
           path: preview.png
           retention-days: 7
+  source-inventory:
+    name: Source inventory for main
+    if: github.ref_name == 'streamlit-rebuild'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Inspect tracked sources with GitHub Linguist
+        run: |
+          echo "## Source inventory for $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          echo '~~~text' >> "$GITHUB_STEP_SUMMARY"
+          docker run --rm --network none --user "$(id -u):$(id -g)" \
+            -v "$PWD:$PWD:ro" -w "$PWD" ghcr.io/github-linguist/linguist:latest \
+            github-linguist --breakdown | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '~~~' >> "$GITHUB_STEP_SUMMARY"
