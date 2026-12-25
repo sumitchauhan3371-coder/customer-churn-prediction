@@ -11,7 +11,7 @@ Download the repository ZIP and choose **Extract All**. Use a short folder such 
 | [Power BI Desktop](https://learn.microsoft.com/en-us/power-bi/fundamentals/desktop-get-the-desktop) | [PowerBI/Switchboard.pbip](PowerBI/Switchboard.pbip) | Open the project from the extracted folder. Select **Home → Refresh** to populate the model. |
 | [Tableau Desktop](https://help.tableau.com/current/pro/desktop/en-us/save_savework_packagedworkbooks.htm) or [Tableau Reader](https://help.tableau.com/current/reader/desktop/en-us/open.htm) | [Tableau/Switchboard.twbx](Tableau/Switchboard.twbx) | Open the packaged workbook. Select **Outreach planner**. Leave the workbook itself zipped. |
 
-Power BI uses an editable Desktop project. The `.pbip` is a shortcut to its two sibling folders. Keep both of them in place. If a computer does not recognise the extension, open the project from a current Power BI Desktop or open `Switchboard.Report/definition.pbir` directly. If needed, save a copy from Desktop in `.pbix` format after refreshing. See the [Power BI notes](../docs/power-bi.md).
+Power BI uses an editable Desktop project. The `.pbip` is a shortcut to its two sibling folders. Keep both of them in place. If a computer does not recognise the extension, open the project from a current Power BI Desktop or open `Switchboard.Report/definition.pbir` directly. If needed, save a copy from Desktop in `.pbix` format after refreshing. See [Power BI measures](#power-bi-measures).
 
 ## Try these three checks
 
@@ -27,15 +27,38 @@ Power BI uses an editable Desktop project. The `.pbip` is a shortcut to its two 
 
 ## Data and scope
 
-The two reports use a snapshot generated from `outputs/holdout.csv`. Power Query decodes the in-project data during refresh. Tableau reads the CSV inside the workbook. The contact list sorts by risk descending and customer ID ascending for ties. It never uses the outcome to rank customers. The observed counts show historical targeting performance. They cannot establish that contacting customers saves revenue or prevents churn.
+The two reports use a snapshot generated from the SQLite `holdout` table. Power Query decodes the in-project data during refresh. Tableau reads the CSV inside the workbook. The contact list sorts by risk descending and customer ID ascending for ties. It never uses the outcome to rank customers. The observed counts show historical targeting performance. They cannot establish that contacting customers saves revenue or prevents churn.
 
 After retraining, rebuild both reports from the repository root with Python 3.10 or later. Close Desktop first. The generator replaces its own files, so save manual report edits separately.
 
 ```bash
-python bi/build.py
-python bi/verify_bi.py
+python -m bi.build
+python -m bi.verify_bi
 ```
 
 The checks decode both sources and compare every score, outcome and input to SQLite. They also check report bindings, worksheet references, chart placement and reference results for all 629 possible list sizes. They do not launch either desktop application.
 
 Data credit · [Iranian Churn (2020), UCI Machine Learning Repository](https://doi.org/10.24432/C5JW3Z) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The data was grouped, scored, ranked and given local customer references. [Source and limitations](../data/README.md).
+
+## Power BI measures
+
+The [semantic model](PowerBI/Switchboard.SemanticModel/model.bim) contains 15 DAX measures and the import data. The Scores table has one row per held-out customer. The disconnected Capacity table supplies a contact budget. For example, these measures count people who actually churned within a single global shortlist.
+
+```dax
+Contact limit = SELECTEDVALUE(Capacity[Contacts], 100)
+
+Churners = SUM(Scores[Churn])
+
+Found =
+VAR k = [Contact limit]
+RETURN COALESCE(
+    CALCULATE([Churners], KEEPFILTERS(Scores[Priority] <= k)),
+    0
+)
+
+Recall = DIVIDE([Found], [Churners])
+```
+
+The predicate preserves the plan and complaint context of a row while applying the original global rank. A segment with zero churners has undefined recall and displays a blank.
+
+Refresh reads the embedded snapshot. The desktop model uses the [TMSL project format](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-dataset) and the [report uses PBIR](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report).

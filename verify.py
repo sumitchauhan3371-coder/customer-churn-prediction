@@ -8,10 +8,11 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from score import batch, probability, risk_band
+from src.dataset import export
+from src.score import batch, probability, risk_band
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT / "outputs"
+OUT = ROOT / "data"
 
 
 class Checks(unittest.TestCase):
@@ -63,11 +64,13 @@ class Checks(unittest.TestCase):
         self.assertAlmostEqual(stats["roc_auc"], auc, places=6)
         self.assertAlmostEqual(stats["brier"], brier, places=6)
 
-    def test_sql_csv_dashboard_agree(self):
-        with (OUT / "holdout.csv").open(newline="") as f:
-            csv_rows = list(csv.DictReader(f))
-        self.assertEqual(len(self.rows), len(csv_rows))
-        for r, record in zip(self.rows, csv_rows):
+    def test_export_and_model_match_sql(self):
+        with TemporaryDirectory() as target:
+            export(Path(target))
+            with (Path(target) / "holdout.csv").open(newline="") as f:
+                rows = list(csv.DictReader(f))
+        self.assertEqual(len(self.rows), len(rows))
+        for r, record in zip(self.rows, rows):
             self.assertEqual({k: str(r[k]) for k in r.keys()}, record)
             values = [r[k] for k in self.model["fields"]]
             self.assertAlmostEqual(probability(self.model, values), r["probability"], places=12)
@@ -90,5 +93,5 @@ class Checks(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    subprocess.run([sys.executable, "bi/verify_bi.py"], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, "-m", "bi.verify_bi"], cwd=ROOT, check=True)
     unittest.main(verbosity=2)

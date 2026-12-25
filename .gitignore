@@ -3,6 +3,7 @@ __pycache__/
 *.py[cod]
 .DS_Store
 *.sqlite*
+!data/churn.sqlite
 .vscode/
 local_scores.csv
 private/
@@ -13,4 +14,5 @@ private/
 *.twbr
 .streamlit/secrets.toml
 .pytest_cache/
-/preview.png
+/exports/
+*.tmp

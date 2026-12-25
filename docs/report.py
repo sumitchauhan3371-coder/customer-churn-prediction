@@ -1,11 +1,10 @@
 """Render the GitHub figure directly from the saved holdout predictions."""
-import csv
+from src.dataset import holdout
 from itertools import accumulate
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-with (ROOT / "outputs/holdout.csv").open() as f:
-    records = list(csv.DictReader(f))
+records = holdout()
 found = [0, *accumulate(int(r["churn"]) for r in records)]
 n, total, k = len(records), found[-1], 100
 cx = lambda i: 103 + 654*i/n

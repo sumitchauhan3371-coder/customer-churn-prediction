@@ -11,7 +11,6 @@ from playwright.sync_api import sync_playwright
 BASE = "http://127.0.0.1:8501"
 ROOT = Path(__file__).resolve().parents[1]
 HEADING, DOWNLOAD, ROWS = ('Outreach planner', 'Download shortlist', 100)
-PREVIEW = ROOT / "preview.png"
 
 
 def ready(process):
@@ -40,7 +39,6 @@ def check():
         button = page.get_by_role("button", name=DOWNLOAD)
         button.wait_for()
         assert not page.get_by_test_id("stException").count()
-        page.screenshot(path=str(PREVIEW), animations="disabled")
         with page.expect_download() as pending:
             button.click()
         download = pending.value

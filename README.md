@@ -6,7 +6,7 @@ A telecom retention team can call 100 customers. If it starts with the highest p
 
 **73 of 99 churners** were in the first 100 accounts on a 629-record test set. A random list of the same size would contain 15.7 churners on average. This measures ranking quality. The study did not test whether calls prevented churn.
 
-[Power BI and Tableau](bi/README.md) · [Data dictionary](data/README.md) · [SQL analysis](sql/analysis.sql) · [Model results](outputs/metrics.json)
+[Power BI and Tableau](bi/README.md) · [Data dictionary](data/README.md) · [SQL analysis](sql/analysis.sql) · [Model results](data/metrics.json)
 
 ![Cumulative capture curve showing 73 of 99 churners in the top 100 accounts, with 4.64 times the expected yield of random selection.](docs/capture.svg)
 
@@ -30,6 +30,10 @@ py -3.12 -m venv .venv
 
 For macOS or Linux, use `python3.12 -m venv .venv` and replace `.venv\Scripts\python` with `.venv/bin/python`. Once installed, the app reads the bundled snapshot locally. No account, API key or data download is needed to explore it. Stop the server with Ctrl+C.
 
+## Export the data
+
+Run `python -m src.dataset` from the project folder to export the 629 holdout predictions in `holdout.csv`. The command works offline and replaces matching CSV files in `exports/`. On Windows, use `.venv\Scripts\python -m src.dataset`.
+
 ## Verify the results
 
 Run in the same environment. On Windows, substitute `.venv\Scripts\python` for `python` below.
@@ -41,7 +45,7 @@ python -m unittest discover -s tests -v
 
 ### Browser test
 
-Every GitHub Actions run starts the Streamlit app on localhost and checks that Chrome renders a chart at desktop and phone widths. It downloads the default CSV, checks the number of rows and saves a desktop preview as a workflow artifact. To run this check locally with Chrome installed, run `python -m pip install playwright==1.56.0` and then `python tests/browser_check.py` with port 8501 free.
+GitHub Actions checks the chart at desktop and phone widths and verifies the downloaded CSV row count. To repeat the check with Chrome installed, run `python -m pip install playwright==1.56.0` and then `python tests/browser_check.py` with port 8501 free.
 
 ## Power BI and Tableau
 
@@ -87,13 +91,12 @@ The files have no stable account identifiers, dated cohorts or recorded outreach
 Run commands from the extracted project folder. On Windows, click the folder address bar, type `cmd` and press Enter. With Python 3.10 or later, these commands need only the standard library.
 
 ```bash
-python verify.py
-python score.py data/example.csv local_scores.csv
+python -m src.score data/example.csv local_scores.csv
 ```
 
 The scorer expects the same nine integer columns in the same order as [the template](data/example.csv). It rejects unsupported ranges, missing values and existing output paths. Each result identifies the source line, counting the header as line 1. Keep private files outside the repository. If the output already exists, choose a new filename.
 
-**SQL.** Open [outputs/churn.sqlite](outputs/churn.sqlite) with a SQLite viewer and run the statements in [sql/analysis.sql](sql/analysis.sql) one at a time. Query 2 should return zero rows. Query 3 reproduces the top-100 result. [Power BI measures](docs/power-bi.md) use the same holdout scores.
+**SQL.** Open [data/churn.sqlite](data/churn.sqlite) with a SQLite viewer and run the statements in [sql/analysis.sql](sql/analysis.sql) one at a time. Query 2 should return zero rows. Query 3 reproduces the top-100 result. [Power BI measures](bi/README.md#power-bi-measures) use the same holdout scores.
 
 ## Rebuild the model
 
@@ -101,9 +104,9 @@ Install the full training environment in the same virtual environment. Training 
 
 ```bash
 python -m pip install -r requirements-train.txt
-python train.py
-python bi/build.py
-python docs/report.py
+python -m src.train
+python -m bi.build
+python -m docs.report
 python verify.py
 ```
 

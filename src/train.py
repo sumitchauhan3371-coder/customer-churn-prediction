@@ -1,5 +1,5 @@
 """Rebuild the data audit, model, dashboard inputs and SQL database."""
-from pathlib import Path
+from src.dataset import ROOT, DATA
 import hashlib
 import json
 import sqlite3
@@ -15,10 +15,8 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
 
-from score import probability, risk_band
+from src.score import probability, risk_band
 
-ROOT = Path(__file__).resolve().parent
-OUT = ROOT / "outputs"
 SEED = 3371
 COLUMNS = ["failed_calls", "complaint", "tenure_months", "charge_band",
            "call_seconds", "calls", "sms", "distinct_numbers", "age_group",
@@ -29,7 +27,7 @@ BOUNDS = [[0, 36], [0, 1], [3, 47], [0, 10], [0, 17090], [0, 255],
 
 def save(name, obj, pretty=False):
     opts = {"indent": 2} if pretty else {"separators": (",", ":")}
-    (OUT / name).write_text(json.dumps(obj, allow_nan=False, **opts) + "\n", encoding="utf8")
+    (DATA / name).write_text(json.dumps(obj, allow_nan=False, **opts) + "\n", encoding="utf8")
 
 
 def prepare(db):
@@ -121,7 +119,6 @@ def group_interval(y, p, groups):
 
 
 def run():
-    OUT.mkdir(exist_ok=True)
     db = sqlite3.connect(":memory:")
     frame, y, groups, train, test, audit = prepare(db)
     x = frame.to_numpy()
@@ -145,14 +142,13 @@ def run():
     held["churn"] = targets
     held = held.sort_values(["probability", "customer_id"], ascending=[False, True])
     held.to_sql("holdout", db, index=False, if_exists="replace")
-    held.to_csv(OUT / "holdout.csv", index=False, lineterminator="\n")
     top = int(held.head(100).churn.sum())
     result["top_100_captured"] = top
     result["top_100_lift"] = round((top/100) / targets.mean(), 3)
     save("model.json", artifact)
     save("metrics.json", result, True)
     print(json.dumps(result, indent=2))
-    with sqlite3.connect(OUT / "churn.sqlite") as dest:
+    with sqlite3.connect(DATA / "churn.sqlite") as dest:
         db.backup(dest)
     db.close()
 

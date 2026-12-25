@@ -4,9 +4,10 @@ import csv
 import pandas as pd
 import streamlit as st
 
-import ui
-from outreach import ROOT, calibration, campaign, load, score_upload
-from score import probability, risk_band
+from src import ui
+from src.dataset import DATA
+from src.outreach import calibration, campaign, load, score_upload
+from src.score import probability, risk_band
 
 TEAL = "#087871"
 PAGES = ["Outreach planner", "Customer review", "Risk simulator", "Batch scoring", "Model checks"]
@@ -100,7 +101,7 @@ def simulator():
 def batch_page():
     ui.title("Batch scoring", "Score up to 10,000 anonymous profiles using the same nine predictors.")
     st.caption("Use sample data only. Files go to the running Streamlit server. The app does not save uploads.")
-    sample = (ROOT/"data/example.csv").read_bytes()
+    sample = (DATA/"example.csv").read_bytes()
     st.download_button("Download example CSV", sample, "example.csv", "text/csv", on_click="ignore")
     file = st.file_uploader("CSV file up to 2 MB", type="csv")
     if not file:

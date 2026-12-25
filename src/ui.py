@@ -2,9 +2,7 @@
 import pandas as pd
 import streamlit as st
 
-INK = "#243750"
 MUTED = "#8192AB"
-GOLD = "#DB792F"
 
 
 def start(name, area, pages, detail, icon):
@@ -56,21 +54,5 @@ def lines(frame, x, fields, colors, *, pct=False, dates=False, height=255):
                          "format": "%d %b %Y" if dates else ",.0f"},
                         {"field": "Series", "type": "nominal"},
                         {"field": "Value", "type": "quantitative", "format": fmt}]
-        }
-    }, width="stretch")
-
-
-def bars(frame, y, x, color, pct=False):
-    fmt = ".1%" if pct else ",.1f"
-    st.vega_lite_chart(frame[[y, x]], {
-        "height": max(130, len(frame) * 29),
-        "mark": {"type": "bar", "color": color, "cornerRadiusEnd": 4, "size": 16},
-        "encoding": {
-            "y": {"field": y, "type": "nominal", "sort": "-x", "title": None,
-                  "axis": {"labelLimit": 160, "labelPadding": 6}},
-            "x": {"field": x, "type": "quantitative", "title": None,
-                  "axis": {"format": ".0%" if pct else "~s", "tickCount": 4}},
-            "tooltip": [{"field": y, "type": "nominal"},
-                        {"field": x, "type": "quantitative", "format": fmt}]
         }
     }, width="stretch")

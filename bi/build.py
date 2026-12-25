@@ -3,11 +3,11 @@ import csv
 import io
 import json
 from pathlib import Path
-from powerbi import make_powerbi
-from tableau import make_tableau
+from src.dataset import DATA, holdout
+from .powerbi import make_powerbi
+from .tableau import make_tableau
 
 HERE = Path(__file__).resolve().parent
-DATA = HERE.parent / 'outputs'
 # Field names and types are shared so both native engines receive the same table.
 TYPES = dict(Customer='string', Priority='int64', Risk='double', Band='string',
              Plan='string', Complaint='string', Tenure='int64', Calls='int64',
@@ -17,8 +17,7 @@ TYPES = dict(Customer='string', Priority='int64', Risk='double', Band='string',
 
 
 def snapshot():
-    with (DATA / 'holdout.csv').open(encoding='utf-8-sig', newline='') as f:
-        items = sorted(csv.DictReader(f), key=lambda r: (-float(r['probability']),r['customer_id']))
+    items = holdout()
     metrics = json.loads((DATA / 'metrics.json').read_text())
     n = len(items)
     total = sum(int(i['churn']) for i in items)
@@ -36,8 +35,8 @@ def snapshot():
         if not 0<=p<=1 or expected!=r['risk_band'] or y not in (0,1):
             raise ValueError(r['customer_id'])
         writer.writerow([r['customer_id'],rank,r['probability'],expected,
-                         {'1':'Pay as you go','2':'Contract'}[r['plan_code']],
-                         {'1':'Yes','0':'No'}[r['complaint']],r['tenure_months'],r['calls'],
+                         {1:'Pay as you go',2:'Contract'}[r['plan_code']],
+                         {1:'Yes',0:'No'}[r['complaint']],r['tenure_months'],r['calls'],
                          r['sms'],'Churned' if y else 'Stayed',y,1,found/total,rank/n,
                          ['High','Medium','Low'].index(expected)+1,r['failed_calls'],
                          r['charge_band'],r['call_seconds'],r['distinct_numbers']])

@@ -42,7 +42,7 @@ class Verify(unittest.TestCase):
             path=cls.book.find(".//connection[@class='textscan']")
             cls.csv=z.read(path.get('directory')+'/'+path.get('filename'))
         cls.rows=list(csv.DictReader(io.StringIO(cls.csv.decode('utf8'))))
-        db=sqlite3.connect((ROOT.parent/'outputs/churn.sqlite').as_uri()+'?mode=ro',uri=True)
+        db=sqlite3.connect((ROOT.parent/'data/churn.sqlite').as_uri()+'?mode=ro',uri=True)
         db.row_factory=sqlite3.Row
         cls.source=db.execute('SELECT * FROM holdout ORDER BY probability DESC, customer_id').fetchall()
         db.close()

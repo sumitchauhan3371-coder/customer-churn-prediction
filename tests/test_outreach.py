@@ -1,7 +1,8 @@
 from unittest import TestCase
 
-from outreach import ROOT, calibration, campaign, load, rank, score_upload
-from score import probability, risk_band
+from src.dataset import DATA
+from src.outreach import calibration, campaign, load, rank, score_upload
+from src.score import probability, risk_band
 
 
 class Outreach(TestCase):
@@ -37,7 +38,7 @@ class Outreach(TestCase):
             campaign(self.rows, 50, cost=float("nan"))
 
     def test_batch(self):
-        sample = (ROOT / "data/example.csv").read_bytes()
+        sample = (DATA / "example.csv").read_bytes()
         self.assertEqual(score_upload(sample, self.model).risk_band.tolist(), ["High","Medium","Low"])
         for raw in [b"bad", sample.replace(b"7,1,7,", b"37,1,7,"), sample.replace(b"7,1,7,", b"7,,7,"),
                     sample.splitlines()[0], b"x"*2_000_001]:

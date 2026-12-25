@@ -3,18 +3,16 @@ import csv
 import io
 import json
 import math
-from pathlib import Path
 
 import pandas as pd
-from score import probability, risk_band
+from src.score import probability, risk_band
 
-ROOT = Path(__file__).resolve().parent
-OUT = ROOT / "outputs"
+from src.dataset import DATA, holdout
 
 
 def load():
-    frame = pd.read_csv(OUT / "holdout.csv", float_precision="round_trip")
-    model, metrics = (json.loads((OUT / f"{name}.json").read_text()) for name in ("model", "metrics"))
+    frame = pd.DataFrame(holdout())
+    model, metrics = (json.loads((DATA / f"{name}.json").read_text()) for name in ("model", "metrics"))
     if frame.customer_id.duplicated().any() or len(frame) != metrics["test"]:
         raise ValueError("Holdout IDs or record count do not match the model report")
     return rank(frame), model, metrics

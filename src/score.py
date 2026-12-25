@@ -5,7 +5,7 @@ import json
 import math
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+from src.dataset import DATA
 
 
 def risk_band(p):
@@ -30,7 +30,7 @@ def probability(model, values):
 
 
 def batch(source, target):
-    model = json.loads((ROOT / "outputs/model.json").read_text(encoding="utf-8"))
+    model = json.loads((DATA / "model.json").read_text(encoding="utf-8"))
     results = []
     with source.open(encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream)
